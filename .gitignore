@@ -1,0 +1,7 @@
+/target/
+/bankloan_data/
+/.settings/
+/.classpath
+/.project
+*.log
+.env

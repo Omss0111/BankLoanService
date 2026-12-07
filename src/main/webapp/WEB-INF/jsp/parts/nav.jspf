@@ -1,0 +1,135 @@
+
+<header class="topbar">
+
+    <nav class="nav container" aria-label="Main navigation">
+
+        <a class="brand" href="${ctx}/">
+
+            <span class="brand-icon">
+
+                <svg viewBox="0 0 24 24"
+                     fill="none"
+                     stroke="currentColor"
+                     stroke-width="1.8"
+                     stroke-linecap="round"
+                     stroke-linejoin="round"
+                     aria-hidden="true">
+
+                    <path d="M3 9L12 3L21 9H3Z"/>
+                    <path d="M5 10V18"/>
+                    <path d="M10 10V18"/>
+                    <path d="M14 10V18"/>
+                    <path d="M19 10V18"/>
+                    <path d="M3 21H21"/>
+                    <path d="M3 18H21"/>
+
+                </svg>
+
+            </span>
+
+            <span class="brand-text">
+                NEXORA
+                <span class="brand-sub">DIGITAL BANKING</span>
+            </span>
+
+        </a>
+
+        <div class="navlinks">
+
+            <c:choose>
+
+                <c:when test="${sessionScope.role == 'CUSTOMER'}">
+
+                    <a href="${ctx}/customer/home">
+                        Dashboard
+                    </a>
+
+                    <a href="${ctx}/customer/loans/apply">
+                        Apply for loan
+                    </a>
+
+                    <a href="${ctx}/customer/loans">
+                        My loans
+                    </a>
+
+                    <a href="${ctx}/customer/profile">
+                        My profile
+                    </a>
+
+                </c:when>
+
+                <c:when test="${sessionScope.role == 'ADMIN'}">
+
+                    <a href="${ctx}/admin/home">
+                        Admin dashboard
+                    </a>
+
+                </c:when>
+
+                <c:otherwise>
+
+                    <a href="${ctx}/">
+                        Home
+                    </a>
+
+                    <a href="${ctx}/#loan-products">
+                        Loans
+                    </a>
+
+                    <a href="${ctx}/login">
+                        Customer login
+                    </a>
+
+                    <a href="${ctx}/admin/login">
+                        Admin portal
+                    </a>
+
+                    <a class="button small" href="${ctx}/register">
+                        Open account
+                    </a>
+
+                </c:otherwise>
+
+            </c:choose>
+
+            <c:if test="${not empty sessionScope.userId}">
+
+                <div class="nav-user">
+
+                    <span class="nav-avatar">
+                        <c:choose>
+                            <c:when test="${sessionScope.role == 'ADMIN'}">
+                                A
+                            </c:when>
+                            <c:otherwise>
+                                C
+                            </c:otherwise>
+                        </c:choose>
+                    </span>
+
+                    <span>
+                        <c:out value="${sessionScope.displayName}"/>
+                    </span>
+
+                </div>
+
+                <form action="${ctx}/logout" method="post">
+
+                    <input type="hidden"
+                           name="_csrf"
+                           value="${sessionScope.csrfToken}">
+
+                    <button class="button small outline"
+                            type="submit">
+                        Logout
+                    </button>
+
+                </form>
+
+            </c:if>
+
+        </div>
+
+    </nav>
+
+</header>
