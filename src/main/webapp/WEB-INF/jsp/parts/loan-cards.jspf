@@ -1,1 +1,320 @@
-<div class="loan-grid"><c:forEach var="type" items="${loanTypes}"><article class="card loan-card"><span class="eyebrow">${type.name()} FINANCE</span><h3><c:out value="${type.label}"/></h3><div class="rate"><fmt:formatNumber value="${type.annualRate}" minFractionDigits="2" maxFractionDigits="2"/>% <small>p.a.</small></div><p>INR <fmt:formatNumber value="${type.minimumAmount}"/> – <fmt:formatNumber value="${type.maximumAmount}"/></p><p>${type.minMonths}–${type.maxMonths} months</p><c:choose><c:when test="${sessionScope.role == 'CUSTOMER'}"><a class="button outline" href="${ctx}/customer/loans/apply?type=${type.name()}">Apply now</a></c:when><c:when test="${empty sessionScope.userId}"><a class="button outline" href="${ctx}/login">Sign in to apply</a></c:when></c:choose></article></c:forEach></div>
+
+<style>
+
+    .loan-card::before {
+        display: none;
+    }
+
+    .loan-product-icon {
+        width: 52px;
+        height: 52px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        background: #e6f7f1;
+        border-radius: 12px;
+        margin-bottom: 24px;
+        color: #00866a;
+    }
+
+    .loan-product-icon svg {
+        width: 27px;
+        height: 27px;
+        stroke: currentColor;
+        stroke-width: 1.7;
+        fill: none;
+        stroke-linecap: round;
+        stroke-linejoin: round;
+    }
+
+    .loan-card:nth-child(2) .loan-product-icon {
+        background: #eff6ff;
+        color: #2563eb;
+    }
+
+    .loan-card:nth-child(3) .loan-product-icon {
+        background: #f5f3ff;
+        color: #7c3aed;
+    }
+
+    .loan-card:nth-child(4) .loan-product-icon {
+        background: #fff7ed;
+        color: #d97706;
+    }
+
+    .loan-card:nth-child(5) .loan-product-icon {
+        background: #ecfeff;
+        color: #0891b2;
+    }
+
+    .loan-information {
+        border-top: 1px solid #e2e8f0;
+        padding-top: 18px;
+        margin-top: 12px;
+        margin-bottom: 24px;
+    }
+
+    .loan-information small {
+        display: block;
+        color: #64748b;
+        font-size: 12px;
+        margin-bottom: 5px;
+    }
+
+    .loan-information p {
+        color: #142538;
+        font-size: 14px;
+        font-weight: 600;
+        margin-bottom: 16px;
+    }
+
+</style>
+
+
+<div class="loan-grid">
+
+    <c:forEach var="type" items="${loanTypes}">
+
+        <article class="card loan-card">
+
+
+            <!-- LOAN ICON -->
+
+            <div class="loan-product-icon">
+
+                <svg viewBox="0 0 24 24"
+                     aria-hidden="true">
+
+                    <c:choose>
+
+                        <%-- Personal Loan --%>
+
+                        <c:when test="${type.name() == 'PERSONAL'}">
+
+                            <rect x="3" y="5"
+                                  width="18" height="15"
+                                  rx="3"/>
+
+                            <path d="M3 9h18"/>
+
+                            <path d="M16 14h5"/>
+
+                        </c:when>
+
+
+                        <%-- Home Loan --%>
+
+                        <c:when test="${type.name() == 'HOME'}">
+
+                            <path d="M3 10L12 3L21 10"/>
+
+                            <path d="M5 9v12h14V9"/>
+
+                            <path d="M9 21v-8h6v8"/>
+
+                        </c:when>
+
+
+                        <%-- Education Loan --%>
+
+                        <c:when test="${type.name() == 'EDUCATION'}">
+
+                            <path d="M2 9L12 4L22 9L12 14Z"/>
+
+                            <path d="M6 11v6c4 4 8 4 12 0v-6"/>
+
+                            <path d="M22 9v7"/>
+
+                        </c:when>
+
+
+                        <%-- Vehicle Loan --%>
+
+                        <c:when test="${type.name() == 'VEHICLE'}">
+
+                            <path d="M5 11l2-6h10l2 6"/>
+
+                            <rect x="3" y="11"
+                                  width="18" height="8"
+                                  rx="2"/>
+
+                            <path d="M6 19v2M18 19v2"/>
+
+                            <path d="M7 15h1M16 15h1"/>
+
+                        </c:when>
+
+
+                        <%-- Business Loan --%>
+
+                        <c:otherwise>
+
+                            <rect x="3" y="7"
+                                  width="18" height="14"
+                                  rx="2"/>
+
+                            <path d="M8 7V3h8v4"/>
+
+                            <path d="M3 13h18"/>
+
+                            <path d="M10 13v2h4v-2"/>
+
+                        </c:otherwise>
+
+                    </c:choose>
+
+                </svg>
+
+            </div>
+
+
+            <!-- LOAN CATEGORY -->
+
+            <span class="eyebrow">
+
+                ${type.name()} FINANCE
+
+            </span>
+
+
+            <!-- LOAN NAME -->
+
+            <h3>
+
+                <c:out value="${type.label}"/>
+
+            </h3>
+
+
+            <!-- INTEREST RATE -->
+
+            <div class="rate">
+
+                <fmt:formatNumber
+                    value="${type.annualRate}"
+                    minFractionDigits="2"
+                    maxFractionDigits="2"/>
+
+                % <small>p.a.</small>
+
+            </div>
+
+
+            <div class="loan-information">
+
+
+                <!-- LOAN AMOUNT -->
+
+                <small>Loan Amount</small>
+
+                <p>
+
+                    &#8377;<c:choose>
+
+                        <c:when test="${type.minimumAmount >= 10000000}">
+
+                            <fmt:formatNumber
+                                value="${type.minimumAmount / 10000000}"
+                                maxFractionDigits="2"/> Crore
+
+                        </c:when>
+
+                        <c:when test="${type.minimumAmount >= 100000}">
+
+                            <fmt:formatNumber
+                                value="${type.minimumAmount / 100000}"
+                                maxFractionDigits="2"/> Lakh
+
+                        </c:when>
+
+                        <c:otherwise>
+
+                            <fmt:formatNumber
+                                value="${type.minimumAmount}"
+                                maxFractionDigits="0"/>
+
+                        </c:otherwise>
+
+                    </c:choose>
+
+                    to
+
+                    &#8377;<c:choose>
+
+                        <c:when test="${type.maximumAmount >= 10000000}">
+
+                            <fmt:formatNumber
+                                value="${type.maximumAmount / 10000000}"
+                                maxFractionDigits="2"/> Crore
+
+                        </c:when>
+
+                        <c:when test="${type.maximumAmount >= 100000}">
+
+                            <fmt:formatNumber
+                                value="${type.maximumAmount / 100000}"
+                                maxFractionDigits="2"/> Lakh
+
+                        </c:when>
+
+                        <c:otherwise>
+
+                            <fmt:formatNumber
+                                value="${type.maximumAmount}"
+                                maxFractionDigits="0"/>
+
+                        </c:otherwise>
+
+                    </c:choose>
+
+                </p>
+
+
+                <!-- REPAYMENT TENURE -->
+
+                <small>Repayment Tenure</small>
+
+                <p>
+
+                    ${type.minMonths} to
+                    ${type.maxMonths} months
+
+                </p>
+
+            </div>
+
+
+            <!-- APPLY BUTTON -->
+
+            <c:choose>
+
+                <c:when test="${sessionScope.role == 'CUSTOMER'}">
+
+                    <a class="button outline"
+                       href="${ctx}/customer/loans/apply?type=${type.name()}">
+
+                        Apply Now &rarr;
+
+                    </a>
+
+                </c:when>
+
+
+                <c:when test="${empty sessionScope.userId}">
+
+                    <a class="button outline"
+                       href="${ctx}/login">
+
+                        Sign in to Apply &rarr;
+
+                    </a>
+
+                </c:when>
+
+            </c:choose>
+
+        </article>
+
+    </c:forEach>
+
+</div>
